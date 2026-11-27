@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10172f" />
+    <meta name="description" content="Administra publicaciones, actualizaciones y opiniones de videojuegos." />
+    <title>Mi Estudio de Videojuegos</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Mi Estudio de Videojuegos, inicio">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>MI ESTUDIO<span class="brand-light"> / GAMER</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="connection"><span class="connection-dot"></span><span id="connectionText">En línea</span></span>
+        <button id="installButton" class="install-button" hidden>＋ Instalar app</button>
+      </div>
+    </header>
+
+    <main id="inicio" class="shell">
+      <section class="intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> CENTRO DE OPERACIONES</div>
+        <h1>Mi Estudio<br /><span>de videojuegos</span></h1>
+        <p>Publica, cuida y mejora tus videojuegos desde un solo lugar.</p>
+        <div class="intro-meta"><span class="status-pulse"></span> Tu estudio, siempre al día</div>
+      </section>
+
+      <nav class="nav-tabs" aria-label="Secciones de la aplicación">
+        <button class="nav-tab active" data-target="publicacion" aria-current="page"><span>01</span> Publicación</button>
+        <button class="nav-tab" data-target="mantenimiento"><span>02</span> Mantenimiento</button>
+        <button class="nav-tab" data-target="feedback"><span>03</span> Feedback</button>
+        <button class="nav-tab" data-target="estadisticas"><span>04</span> Mejora continua</button>
+      </nav>
+
+      <div class="content">
+        <section id="publicacion" class="section active" aria-labelledby="publicationTitle">
+          <div class="section-heading">
+            <div><div class="section-kicker">LANZAMIENTOS</div><h2 id="publicationTitle">Preparación para publicación</h2></div>
+            <span class="step-tag">01 / 04</span>
+          </div>
+          <p class="section-lede">Completa la ficha y verifica que el juego esté listo para distribuirse.</p>
+          <form id="publicationForm" class="form-grid">
+            <label class="field field-wide">Nombre del videojuego
+              <input id="nombre" name="nombre" required maxlength="70" placeholder="Ej. Aventura Espacial" />
+            </label>
+            <label class="field">Versión
+              <input id="version" name="version" required maxlength="20" placeholder="Ej. 1.0.0" />
+            </label>
+            <label class="field">Plataforma
+              <select id="plataforma" name="plataforma"><option>Android</option><option>iOS</option><option>PC</option><option>Web</option></select>
+            </label>
+            <label class="field field-wide">Descripción
+              <textarea id="descripcion" name="descripcion" required maxlength="400" rows="3" placeholder="Describe brevemente tu videojuego"></textarea>
+            </label>
+            <label class="field">Optimización de recursos
+              <select id="optimizacion" name="optimizacion"><option value="Pendiente">Pendiente</option><option value="Completada">Completada</option></select>
+            </label>
+            <label class="field">Certificado o firma
+              <select id="firma" name="firma"><option value="Pendiente">Pendiente</option><option value="Verificada">Verificada</option></select>
+            </label>
+            <div class="form-actions field-wide">
+              <p class="hint">La optimización y la firma deben estar verificadas para publicar.</p>
+              <button class="primary-button" type="submit">Simular publicación <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+          <p id="publicationMessage" class="feedback-message" role="status" aria-live="polite"></p>
+          <div class="subsection"><div class="subsection-heading"><h3>Videojuegos publicados</h3><span id="gameCountLabel" class="count-label">0 registros</span></div><div id="gameList" class="record-list empty-state">Aún no hay videojuegos. Completa la ficha para publicar el primero.</div></div>
+        </section>
+
+        <section id="mantenimiento" class="section" aria-labelledby="maintenanceTitle" hidden>
+          <div class="section-heading"><div><div class="section-kicker">CUIDADO DEL PRODUCTO</div><h2 id="maintenanceTitle">Mantenimiento y actualización</h2></div><span class="step-tag">02 / 04</span></div>
+          <p class="section-lede">Registra correcciones, nuevas funciones y ajustes de compatibilidad.</p>
+          <form id="updateForm" class="form-grid">
+            <label class="field">Tipo de actualización
+              <select id="tipoActualizacion"><option>Corrección de errores</option><option>Nueva funcionalidad</option><option>Compatibilidad</option></select>
+            </label>
+            <label class="field">Versión
+              <input id="nuevaVersion" required maxlength="20" placeholder="Ej. 1.1.0" />
+            </label>
+            <label class="field field-wide">Descripción del cambio
+              <textarea id="detalleActualizacion" required maxlength="400" rows="3" placeholder="Describe el error corregido o la mejora"></textarea>
+            </label>
+            <div class="form-actions field-wide"><span></span><button class="primary-button" type="submit">Registrar actualización <span aria-hidden="true">＋</span></button></div>
+          </form>
+          <div class="subsection"><div class="subsection-heading"><h3>Historial de actualizaciones</h3><span id="updateCountLabel" class="count-label">0 registros</span></div><div id="updateList" class="record-list empty-state">Las actualizaciones que registres aparecerán aquí.</div></div>
+        </section>
+
+        <section id="feedback" class="section" aria-labelledby="feedbackTitle" hidden>
+          <div class="section-heading"><div><div class="section-kicker">VOZ DE LA COMUNIDAD</div><h2 id="feedbackTitle">Feedback de usuarios</h2></div><span class="step-tag">03 / 04</span></div>
+          <p class="section-lede">Recopila opiniones para entender qué disfrutan y qué conviene mejorar.</p>
+          <form id="feedbackForm" class="form-grid">
+            <label class="field">Nombre del usuario
+              <input id="usuario" required maxlength="60" placeholder="Nombre o alias" />
+            </label>
+            <label class="field">Calificación
+              <select id="calificacion"><option value="5">5 — Excelente</option><option value="4">4 — Muy bueno</option><option value="3">3 — Bueno</option><option value="2">2 — Regular</option><option value="1">1 — Malo</option></select>
+            </label>
+            <label class="field field-wide">Comentario
+              <textarea id="comentario" required maxlength="400" rows="3" placeholder="¿Qué opinas del videojuego?"></textarea>
+            </label>
+            <div class="form-actions field-wide"><span></span><button class="primary-button" type="submit">Enviar opinión <span aria-hidden="true">↗</span></button></div>
+          </form>
+          <div class="subsection"><div class="subsection-heading"><h3>Opiniones recibidas</h3><span id="opinionCountLabel" class="count-label">0 registros</span></div><div id="feedbackList" class="record-list empty-state">Todavía no hay opiniones registradas.</div></div>
+        </section>
+
+        <section id="estadisticas" class="section" aria-labelledby="statsTitle" hidden>
+          <div class="section-heading"><div><div class="section-kicker">DATOS PARA DECIDIR</div><h2 id="statsTitle">Mejora continua</h2></div><span class="step-tag">04 / 04</span></div>
+          <p class="section-lede">Usa los registros y las calificaciones para elegir el siguiente paso.</p>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon">◈</span><span class="stat-label">Videojuegos publicados</span><strong id="totalJuegos">0</strong><span class="stat-foot">en tu estudio</span></article>
+            <article class="stat-card"><span class="stat-icon">↻</span><span class="stat-label">Actualizaciones</span><strong id="totalActualizaciones">0</strong><span class="stat-foot">registradas</span></article>
+            <article class="stat-card"><span class="stat-icon">♡</span><span class="stat-label">Opiniones recibidas</span><strong id="totalOpiniones">0</strong><span class="stat-foot">de la comunidad</span></article>
+            <article class="stat-card stat-card-accent"><span class="stat-icon">★</span><span class="stat-label">Promedio de calificación</span><strong><span id="promedio">0.0</span><small> / 5</small></strong><span class="stat-foot">según opiniones registradas</span></article>
+          </div>
+          <div class="recommendation"><div class="recommendation-icon">✳</div><div><div class="section-kicker">SIGUIENTE PASO</div><h3>Propuesta de mejora</h3><p id="propuestas">Registra opiniones para generar una propuesta.</p></div></div>
+          <div class="data-actions"><button id="exportButton" class="secondary-button" type="button">Exportar mis datos</button><button id="clearButton" class="text-button" type="button">Borrar todos los datos</button></div>
+        </section>
+      </div>
+      <footer><span>GAME STUDIO MANAGER</span><span>Los datos se guardan en este dispositivo.</span></footer>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>
+
